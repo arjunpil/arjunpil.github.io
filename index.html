@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
 <style>
 :root{--mono:"JetBrains Mono","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ink:#e8ecfa;--mut:#9aa3c7;--ln:rgba(150,170,255,.17);--ac:#8fb0ff;--glass:rgba(6,9,26,.66);--e:cubic-bezier(.2,.7,.2,1)}
 body[data-s=hobbies]{--ink:#f4e8d6;--mut:#bba58a;--ln:rgba(255,200,140,.2);--ac:#f0a95b;--glass:rgba(32,19,10,.68)}
@@ -294,6 +295,19 @@ body.lite .neb,body.lite .tw{animation:none}
 body.no3d #legend,body.no3d #research .hint{display:none}
 body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 @media(max-width:900px){body.no3d #research #pubs{max-height:70vh}}
+#apanel:empty{display:none}
+#apanel .meta:first-of-type,#apanel h3{padding-right:40px}
+.ax{position:absolute;top:12px;right:12px;width:32px;height:32px;border-radius:50%;border:1px solid var(--ln);background:rgba(255,255,255,.06);color:var(--ink);font:400 20px/1 var(--mono);cursor:pointer}
+.ax:hover{background:rgba(255,255,255,.14)}
+/* home: photo and quote */
+#home{justify-content:safe center}
+#home>*{flex-shrink:0}
+.pfp{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:1px solid var(--ln);padding:5px;box-shadow:0 0 50px -8px rgba(143,176,255,.6)}
+@media(min-width:1100px){.pfp{position:absolute;right:9vw;top:calc(50% - 150px);width:300px;height:300px;margin:0;padding:8px}}
+.quote{position:relative;max-width:620px;margin:4px 0 0;padding:4px 0}
+.quote blockquote{margin:0;font:italic 400 clamp(21px,2.4vw,27px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-indent:-.4em}
+.quote figcaption{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;font:italic 500 19px "Cormorant Garamond",Georgia,serif;color:var(--mut)}
+.quote figcaption::before{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--ac))}
 </style>
 </head>
 <body data-s="home" class="intro">
@@ -307,17 +321,19 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 </nav>
 
 <section class="scene on" id="home">
+<img class="pfp" src="photo.jpg" alt="Arjun Pillai" onerror="this.remove()">
 <h1 class="hey" aria-label="Hello"><span id="code" aria-hidden="true"></span><span class="caret" aria-hidden="true"></span></h1>
-<p>I'm Arjun Pillai, a senior at Irvington High School. This site is a home for the things I care about most. On the technical side, that's research in mechanistic interpretability and natural language processing. On the lighter side, it's the songs I like to listen to (updated every so often), the keyboards I love building, and a few other things in between.</p>
-<p>If you have feedback, a suggestion, or just a personal take, I'd love to hear it :)</p>
-<div class="row"><button class="btn main" data-go="research">Enter the research</button><button class="btn" data-go="contact">Send a signal</button></div>
+<p>I'm Arjun Pillai, a senior at Irvington High School. For the people who want to see my technical side, my research and work live here, where I often update key notes and news. For the rest, it's the songs I like to listen to/get inspiration from, the keyboards I love building, and more!</p>
+<p>In my free time, you can catch me playing tennis, composing music, or trying new things. If you have feedback about any research, a new project, or just want to chat, I'd love to hear it!</p>
+<figure class="quote">
+<blockquote>“Negative Capability: [the ability to] be in uncertainties, mysteries, doubts, without any irritable reaching after fact &amp; reason.”</blockquote>
+<figcaption>John Keats (1817)</figcaption>
+</figure>
 </section>
 
 <section class="scene" id="research">
-<aside class="panel" id="pubs"><button class="pubs-h" id="pubsT" aria-expanded="false"><span>Publications and projects</span><i aria-hidden="true"></i></button><div class="pubs-list" id="pl"></div></aside>
+<aside class="panel" id="pubs"><button class="pubs-h" id="pubsT" aria-expanded="false"><span>Publications</span><i aria-hidden="true"></i></button><div class="pubs-list" id="pl"></div></aside>
 <div class="panel" id="npanel"></div>
-<div class="hint">Drag to rotate · scroll to zoom · select a node · click empty space to close</div>
-<div id="legend" aria-hidden="true"></div>
 </section>
 
 <section class="scene" id="work">
@@ -400,7 +416,7 @@ var R=[
 {k:"One Head Away",cl:0,t:"One Head Away from Language Confusion: Single Attention Heads Across Model Families",v:"NAACL 2027 Main Track, under submission",d:"Traces first-token language identity circuits across six transformer models using edge attribution and exact activation patching, revealing how language signals propagate through neural networks and how instruction tuning affects circuit organization and robustness.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters"],["Paper","https://arxiv.org/abs/2610.25026"]]},
 {k:"FTB Graph",cl:0,t:"FTB Graph: Determining and Validating First-token Broadcasters and Language-Identity Head Circuits in Multilingual Language Models",v:"Under submission",r:"Worked with Anjelo Jann Laroza and Christian Hoang",d:"Traces first-token language identity circuits across six models (GPT-2, BLOOM-560M, Pythia-1B and 2.8B, Qwen2.5-1.5B base and instruct) using edge attribution patching and exact activation patching.",L:[["GitHub","https://github.com/ajlrza/ftb-graph-acdc-multilingual-liha"]]},
 {k:"First-Token Broadcasters",cl:0,t:"First-Token Broadcasters: Mechanistic Analysis of Language Identity and Distributed Robustness in Transformers",v:"NeurIPS LP4FM Workshop (Poster)",d:"Investigates first-token language identity circuits across six multilingual LLMs using edge attribution and activation patching, revealing how instruction tuning shifts language-control mechanisms across model layers.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters/tree/LP4FM"],["Paper","https://arxiv.org/abs/2606.22361"]]},
-{k:"Citation audit",cl:0,t:"Adolescent Mental Health: LLM Retrieval Label Training",v:"MIT Critical Data, ongoing",r:"Student researcher. Co-designed the pre-registered experiment and built the citation codebook.",d:"A pre-registered experiment auditing how LLMs disclose where their medical knowledge comes from, with every returned citation verified by hand.",L:[]},
+{k:"Citation audit",cl:0,t:"Adolescent Mental Health: LLM Retrieval Label Training",v:"MIT Critical Data, ongoing",r:"Student researcher. Co-designed the pre-registered experiment and built the citation codebook.",d:"A pre-registered experiment auditing how LLMs disclose where their medical knowledge comes from, with every returned citation verified by hand.",L:[["GitHub","https://github.com/sanowl/-P1-B-Adolescent-mental-health---MIT-Critical-Data"]]},
 {k:"Annotator labels",cl:1,t:"Aggregated vs. Per-Annotator Label Training",v:"Stanford NLP Group, Dr. Chen Shani, ongoing",r:"Research intern",d:"Compares majority-vote and per-annotator training across five encoders and five decoders on a vaccine hesitancy dataset and ChaosNLI.",L:[]},
 {k:"Linguistic Echoes",cl:1,t:"Linguistic Echoes: Explainable NLP for Academic Stress Detection",v:"IAI²O AI for Science 2026, Second Place, Regional Finalist",d:"Asks whether NLP models can recover known psycholinguistic stress markers, and whether undergrad, grad, PhD and pre-med communities express stress differently. A fine-tuned DistilBERT reached 79% accuracy (0.874 ROC-AUC) on Dreaddit, and SHAP, LIME and LIWC agreed on first-person pronouns and negative emotion. Analyzed 8,000 academic Reddit posts, with significant community differences after correction (p < 0.001).",L:[["GitHub","https://github.com/arjunpil/linguistic-echoes-explainable-nlp-stress-detection"],["Ranking at finals","https://iai2o-official.org/past-events/iai2o-2026/final-results"]]},
 {k:"Heating load",cl:2,t:"Predicting Building Heating Load via Regularized Regression",v:"NHSJS, with Dr. William Legg",r:"Research lead. Implemented OLS, Ridge and Lasso from first principles in NumPy.",d:"Predicts building thermal efficiency with OLS, Ridge and Lasso regression built from scratch, including handling collinear features.",L:[["GitHub","https://github.com/arjunpil/energy-efficiency-regression"],["Paper","https://nhsjs.com/2026/predicting-building-heating-load-via-regularized-regression-linear-ridge-and-lasso-methods-on-the-uci-energy-efficiency-dataset/"]]},
@@ -597,7 +613,6 @@ $("#pl").addEventListener("mouseover",function(e){var a=e.target.closest(".pub")
 $("#pl").addEventListener("mouseleave",function(){hov=-1});
 $("#pubsT").addEventListener("click",function(){this.setAttribute("aria-expanded",$("#pubs").classList.toggle("open"))});
 
-$("#legend").innerHTML=CL.map(function(c,i){return'<span>'+c+'<i style="background:hsl('+HUE[i]+',85%,68%);color:hsl('+HUE[i]+',85%,68%)"></i></span>'}).join("");
 
 /* ---- constellation ---- */
 (function(){
@@ -618,8 +633,11 @@ $("#legend").innerHTML=CL.map(function(c,i){return'<span>'+c+'<i style="backgrou
      +'<text class="slab" x="'+(end?x-a.s-10:x+a.s+10)+'" y="'+(y-a.s-5-(a.ly||0))+'" text-anchor="'+(end?"end":"start")+'">'+a.lb+'</text></g>'});
   $("#stars").innerHTML=h;
   function show(i){var a=AW[i];$$(".st").forEach(function(s){s.classList.toggle("on",+s.dataset.i===i)});
-    $("#apanel").innerHTML='<p class="meta">'+a.cat+'</p><h3>'+a.n+'</h3><p class="meta">'+a.o+(a.yr?", "+a.yr:"")+'</p><p style="margin-top:8px">'+a.d+'</p>'+(a.L.length?'<div class="tags">'+a.L.map(function(l){return'<a class="btn" style="padding:6px 16px;font-size:14px" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join("")+'</div>':"")}
+    $("#apanel").innerHTML='<button class="ax" type="button" aria-label="Close">×</button><p class="meta">'+a.cat+'</p><h3>'+a.n+'</h3><p class="meta">'+a.o+(a.yr?", "+a.yr:"")+'</p><p style="margin-top:8px">'+a.d+'</p>'+(a.L.length?'<div class="tags">'+a.L.map(function(l){return'<a class="btn" style="padding:6px 16px;font-size:14px" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join("")+'</div>':"")}
   $("#apanel").innerHTML="";
+  function hide(){$$(".st").forEach(function(s){s.classList.remove("on")});$("#apanel").innerHTML=""}
+  $("#apanel").addEventListener("click",function(e){if(e.target.closest(".ax"))hide()});
+  addEventListener("keydown",function(e){if(e.key==="Escape"&&cur==="awards")hide()});
   $("#stars").addEventListener("click",function(e){var g=e.target.closest(".st");if(g)show(+g.dataset.i)});
   $("#stars").addEventListener("keydown",function(e){var g=e.target.closest(".st");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();show(+g.dataset.i)}});
 })();
