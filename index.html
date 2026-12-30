@@ -377,14 +377,14 @@ nav div{width:100%}nav button{font-size:13px;padding:6px 9px}.brand{font-size:20
 <div class="sub tags"><button data-h="music" class="on">Music</button><button data-h="kb">Keyboards</button><button data-h="apps">Apps</button></div>
 <div id="music">
 <h2>Music</h2>
-<p style="margin-bottom:20px">Current songs I’m probably listening to</p>
+<p style="margin-bottom:20px">Current songs (update soon!)</p>
 <div class="pods" id="pods"></div>
 </div>
 <div id="kb" hidden>
 <h2>Keyboards</h2>
-<p style="margin-bottom:20px">A closer look at the parts, builds, and details I enjoy.</p>
+<p style="margin-bottom:20px">A closer look at the parts & builds I enjoy</p>
 <div class="panel kbw" id="kbw" data-r="">
-<p class="meta" style="margin:0 0 6px">Click a part of the board, or pick a tab below.</p>
+<p class="meta" style="margin:0 0 6px">Click a part of the board, or pick a tab below</p>
 <div class="kb-stage"><svg viewBox="0 0 810 360" role="img" aria-label="Interactive perspective illustration of a 75% mechanical keyboard"></svg></div>
 <div class="tags" id="kchips"></div>
 <div id="kinfo"></div>
@@ -394,7 +394,7 @@ nav div{width:100%}nav button{font-size:13px;padding:6px 9px}.brand{font-size:20
 </div>
 <div id="apps" hidden>
 <h2>Apps/Projects</h2>
-<p style="margin-bottom:20px">Little things I like to code in my free time :)</p>
+<p style="margin-bottom:20px">Mostly 3 AM ideas... :)</p>
 <div class="panel app-hero"><div class="app-mark" aria-hidden="true">Lyze</div><div><span class="meta">PERSONAL PROJECT · MULTIMODAL RAG</span><h3 style="font:300 32px var(--mono);margin:8px 0">Lyze</h3><p>A multimodal research-article and document assistant built around retrieval-augmented generation. It brings semantic search across PDFs, images, audio, and video into one workflow.</p><div class="tags"><a class="btn" href="https://github.com/arjunpil/lyze-multimodal-rag" target="_blank" rel="noopener">GitHub</a></div></div></div>
 </div></div>
 </div>
@@ -422,13 +422,13 @@ nav div{width:100%}nav button{font-size:13px;padding:6px 9px}.brand{font-size:20
 /* ========= EDIT THESE: your content ========= */
 var CL=["Mechanistic interpretability and LLM reliability","NLP and computational linguistics","AI for science and ML systems"];
 var R=[
-{k:"One Head Away",cl:0,t:"One Head Away from Language Confusion: Single Attention Heads Across Model Families",v:"NAACL 2027 Main Track, under submission",a:"4th of 7 authors (first two are co-first)",d:"Single-head ablation across 12 models from seven model series: can removing one attention head change the language a model replies in?",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters"],["Paper","https://arxiv.org/abs/2610.25026"]]},
-{k:"FTB Graph",cl:0,t:"FTB Graph: Determining and Validating First-token Broadcasters and Language-Identity Head Circuits in Multilingual Language Models",v:"Under submission",r:"Worked with Anjelo Jann Laroza and Christian Hoang",a:"First author",d:"Circuit-level study: uses edge attribution and exact activation patching to map and validate how language-identity heads connect, across six models.",L:[["GitHub","https://github.com/ajlrza/ftb-graph-acdc-multilingual-liha"]]},
-{k:"First-Token Broadcasters",cl:0,t:"First-Token Broadcasters: Mechanistic Analysis of Language Identity and Distributed Robustness in Transformers",v:"NeurIPS LP4FM Workshop (Poster)",a:"First author",d:"Head-level study: ablates attention heads to find those that attend to the first token and help hold the output language, how other heads compensate, and how instruction tuning changes this.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters/tree/LP4FM"],["Paper","https://arxiv.org/abs/2606.22361"]]},
+{k:"One Head Away",cl:0,t:"One Head Away from Language Confusion: Single Attention Heads Across Model Families",v:"NAACL 2027 Main Track, under submission",a:"3rd Author",d:"Single-head ablation across 12 models from seven model series: can removing one attention head change the language a model replies in?",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters"],["Paper","https://arxiv.org/abs/2610.25026"]]},
+{k:"FTB Graph",cl:0,t:"FTB Graph: Determining and Validating First-token Broadcasters and Language-Identity Head Circuits in Multilingual Language Models",v:"Under submission",a:"1st author",d:"Circuit-level study: uses edge attribution and exact activation patching to map and validate how language-identity heads connect, across six models.",L:[["GitHub","https://github.com/ajlrza/ftb-graph-acdc-multilingual-liha"],["Paper", "https://arxiv.org/abs/2609.30954"]]},
+{k:"First-Token Broadcasters",cl:0,t:"First-Token Broadcasters: Mechanistic Analysis of Language Identity and Distributed Robustness in Transformers",v:"NeurIPS LP4FM Workshop (Poster)",a:"1st author",d:"Head-level study: ablates attention heads to find those that attend to the first token and help hold the output language, how other heads compensate, and how instruction tuning changes this.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters/tree/LP4FM"],["Paper","https://arxiv.org/abs/2606.22361"]]},
 {k:"Citation audit",cl:0,t:"Auditing LLM Citations on Adolescent Mental Health",v:"MIT Critical Data, ongoing",r:"Student researcher. Co-designed the pre-registered experiment and built the citation codebook.",d:"A pre-registered experiment auditing how LLMs disclose where their medical knowledge comes from, with every returned citation verified by hand.",L:[["GitHub","https://github.com/sanowl/-P1-B-Adolescent-mental-health---MIT-Critical-Data"]]},
-{k:"Annotator labels",cl:1,t:"Aggregated vs. Per-Annotator Label Training",v:"Stanford NLP Group, Dr. Chen Shani, ongoing",r:"Research intern",d:"Compares majority-vote and per-annotator training across five encoders and five decoders on a vaccine hesitancy dataset and ChaosNLI.",L:[]},
-{k:"Linguistic Echoes",cl:1,t:"Linguistic Echoes: Explainable NLP for Academic Stress Detection",v:"IAI²O AI for Science 2026, Second Place, Regional Finalist",d:"Tests whether NLP models recover known psycholinguistic markers of academic stress across student communities. A fine-tuned DistilBERT reached 79% accuracy (0.874 ROC-AUC) on Dreaddit.",L:[["GitHub","https://github.com/arjunpil/linguistic-echoes-explainable-nlp-stress-detection"],["Ranking at finals","https://iai2o-official.org/past-events/iai2o-2026/final-results"]]},
-{k:"Heating load",cl:2,t:"Predicting Building Heating Load via Regularized Regression",v:"NHSJS, with Dr. William Legg",r:"Research lead. Implemented OLS, Ridge and Lasso from first principles in NumPy.",a:"Sole author",d:"Predicts building thermal efficiency with OLS, Ridge and Lasso regression built from scratch, including handling collinear features.",L:[["GitHub","https://github.com/arjunpil/energy-efficiency-regression"],["Paper","https://nhsjs.com/2026/predicting-building-heating-load-via-regularized-regression-linear-ridge-and-lasso-methods-on-the-uci-energy-efficiency-dataset/"]]},
+{k:"Annotator labels",cl:1,t:"Aggregated vs. Per-Annotator Label Training",v:"Stanford NLP Group, Dr. Chen Shani (ongoing)",r:"Research intern",d:"Compares majority-vote and per-annotator training across five encoders and five decoders on a vaccine hesitancy dataset and ChaosNLI.",L:[]},
+{k:"Linguistic Echoes",cl:1,t:"Linguistic Echoes: Explainable NLP for Academic Stress Detection",v:"IAI²O AI4SCI 2026",d:"Tests whether NLP models recover known psycholinguistic markers of academic stress across student communities. A fine-tuned DistilBERT reached 79% accuracy (0.874 ROC-AUC) on Dreaddit.",L:[["GitHub","https://github.com/arjunpil/linguistic-echoes-explainable-nlp-stress-detection"],["Ranking at finals","https://iai2o-official.org/past-events/iai2o-2026/final-results"]]},
+{k:"Heating load",cl:2,t:"Predicting Building Heating Load via Regularized Regression",v:"National High School Journal of Science (Flagship Track), under Dr. William Legg",r:"Research lead. Implemented OLS, Ridge and Lasso from first principles in NumPy.",a:"Sole author",d:"Predicts building thermal efficiency with OLS, Ridge and Lasso regression built from scratch, including handling collinear features.",L:[["GitHub","https://github.com/arjunpil/energy-efficiency-regression"],["Paper","https://nhsjs.com/2026/predicting-building-heating-load-via-regularized-regression-linear-ridge-and-lasso-methods-on-the-uci-energy-efficiency-dataset/"]]},
 ];
 var AW=[
 {n:"Silver Medal, IAI²O 2026 (Team USA)",o:"USAAIO",yr:"2026",cat:"Competitions and olympiads",lb:"IAI²O Silver",la:"e",d:"Nationally selected to represent the US internationally in the Science Track, and earned a Silver Medal (19/60).",L:[["Final results","https://iai2o-official.org/past-events/iai2o-2026/final-results"]],cx:705,cy:95,s:6.8},
