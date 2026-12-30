@@ -9,8 +9,8 @@
 <meta name="description" content="Arjun Pillai">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400;1,500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{--mono:"JetBrains Mono","Roboto Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--ink:#e8ecfa;--mut:#9aa3c7;--ln:rgba(150,170,255,.17);--ac:#8fb0ff;--glass:rgba(6,9,26,.66);--e:cubic-bezier(.2,.7,.2,1)}
 body[data-s=hobbies]{--ink:#f4e8d6;--mut:#bba58a;--ln:rgba(255,200,140,.2);--ac:#f0a95b;--glass:rgba(32,19,10,.68)}
@@ -303,14 +303,23 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 #home{justify-content:safe center}
 #home>*{flex-shrink:0}
 .pfp{width:112px;height:112px;border-radius:50%;object-fit:cover;margin-bottom:20px;border:1px solid var(--ln);padding:5px;box-shadow:0 0 50px -8px rgba(143,176,255,.6)}
-@media(min-width:1100px){.pfp{position:absolute;right:9vw;top:calc(50% - 150px);width:300px;height:300px;margin:0;padding:8px}}
+@media(min-width:901px){#home{--pf:clamp(180px,22vw,300px);padding-right:calc(var(--pf) + 8vw)}.pfp{position:absolute;right:4vw;top:calc(50% - var(--pf)/2);width:var(--pf);height:var(--pf);margin:0;padding:8px}.hey{font-size:min(3vw,46px)}}
 .quote{position:relative;max-width:620px;margin:4px 0 0;padding:4px 0}
 .quote blockquote{margin:0;font:italic 400 clamp(21px,2.4vw,27px)/1.4 "Cormorant Garamond",Georgia,serif;color:var(--ink);text-indent:-.4em}
 .quote figcaption{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:10px;font:italic 500 19px "Cormorant Garamond",Georgia,serif;color:var(--mut)}
 .quote figcaption::before{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--ac))}
+#home>*{animation:none!important}
+#alist{display:none}
+@media(max-width:900px){
+nav{justify-content:flex-start;gap:6px;padding:10px 14px;background:rgba(3,4,11,.96)}
+nav div{width:100%}nav button{font-size:13px;padding:6px 9px}.brand{font-size:20px}
+.scene{top:var(--nh,100px);padding:16px 16px 32px}
+#research .hint,#stars,#apanel{display:none}
+#alist{display:block;max-width:640px;margin:0 auto}#alist article{margin-top:12px}
+}
 </style>
 </head>
-<body data-s="home" class="intro">
+<body data-s="home">
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="fx neb"></div><div class="fx warm"></div>
 <canvas id="net" aria-label="Interactive 3D tiger-shaped research constellation. Drag to rotate, click a project node to read its details."></canvas>
@@ -326,7 +335,7 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 <p>I'm Arjun Pillai, a senior at Irvington High School. For the people who want to see my technical side, my research and work live here, where I often update key notes and news. For the rest, it's the songs I like to listen to/get inspiration from, the keyboards I love building, and more!</p>
 <p>In my free time, you can catch me playing tennis, composing music, or trying new things. If you have feedback about any research, a new project, or just want to chat, I'd love to hear it!</p>
 <figure class="quote">
-<blockquote>“Negative Capability: [the ability to] be in uncertainties, mysteries, doubts, without any irritable reaching after fact &amp; reason.”</blockquote>
+<blockquote>“Negative Capability: [the ability to] be in uncertainties, Mysteries, doubts, without any irritable reaching after fact &amp; reason.”</blockquote>
 <figcaption>John Keats (1817)</figcaption>
 </figure>
 </section>
@@ -352,14 +361,15 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 <li>Double-coded with a teammate and computed Cohen's kappa, with a third teammate adjudicating disagreements.</li></ul></article>
 <article class="job"><h3>Research Lead</h3><p class="meta">UCLA Mathematics · Under Dr. William Legg · December 2025 – June 2026</p>
 <ul><li>Implemented OLS, Ridge and Lasso regression from first principles in NumPy to predict building thermal efficiency, deriving the Normal Equation and coding coordinate descent for Lasso.</li>
-<li>Reached 90.8% accuracy, matching scikit-learn benchmarks, on a factorial dataset of 768 building configurations and 8 geometric features.</li></ul></article>
-<div class="wk-skills"><h3>Skills</h3><div class="tags"><span>Python</span><span>NumPy</span><span>Transformer fine-tuning</span><span>Activation patching</span><span>FastAPI</span><span>React + TypeScript</span><span>LaTeX</span></div><a class="btn" href="resume.pdf" download>Download resume (PDF)</a></div>
+<li>Reached a test R² of 0.908 on heating load, matching scikit-learn benchmarks, on a factorial dataset of 768 building configurations and 8 geometric features.</li></ul></article>
+<div class="wk-skills"><h3>Skills</h3><div class="tags"><span>Python</span><span>NumPy</span><span>Transformer fine-tuning</span><span>Activation patching</span><span>FastAPI</span><span>React + TypeScript</span><span>LaTeX</span></div></div>
 </div></div>
 </section>
 
 <section class="scene" id="awards">
 <svg id="stars" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid meet" role="group" aria-label="Achievement constellation"></svg>
 <div class="panel" id="apanel"></div>
+<div id="alist"></div>
 </section>
 
 <section class="scene" id="hobbies">
@@ -403,7 +413,6 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 <a href="https://www.linkedin.com/in/arjpillai/">LinkedIn<span>linkedin.com/in/arjpillai</span></a>
 <a href="https://scholar.google.com/citations?user=9K00Ro4AAAAJ&hl=en">Google Scholar</a>
 <a href="https://x.com/arjunpil">X<span>@arjunpil</span></a>
-<a href="resume.pdf" download>Resume<span>PDF</span></a>
 </div></div>
 </section>
 
@@ -413,13 +422,13 @@ body.no3d #research #pubs{right:24px;width:auto;max-height:none}
 /* ========= EDIT THESE: your content ========= */
 var CL=["Mechanistic interpretability and LLM reliability","NLP and computational linguistics","AI for science and ML systems"];
 var R=[
-{k:"One Head Away",cl:0,t:"One Head Away from Language Confusion: Single Attention Heads Across Model Families",v:"NAACL 2027 Main Track, under submission",d:"Traces first-token language identity circuits across six transformer models using edge attribution and exact activation patching, revealing how language signals propagate through neural networks and how instruction tuning affects circuit organization and robustness.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters"],["Paper","https://arxiv.org/abs/2610.25026"]]},
-{k:"FTB Graph",cl:0,t:"FTB Graph: Determining and Validating First-token Broadcasters and Language-Identity Head Circuits in Multilingual Language Models",v:"Under submission",r:"Worked with Anjelo Jann Laroza and Christian Hoang",d:"Traces first-token language identity circuits across six models (GPT-2, BLOOM-560M, Pythia-1B and 2.8B, Qwen2.5-1.5B base and instruct) using edge attribution patching and exact activation patching.",L:[["GitHub","https://github.com/ajlrza/ftb-graph-acdc-multilingual-liha"]]},
-{k:"First-Token Broadcasters",cl:0,t:"First-Token Broadcasters: Mechanistic Analysis of Language Identity and Distributed Robustness in Transformers",v:"NeurIPS LP4FM Workshop (Poster)",d:"Investigates first-token language identity circuits across six multilingual LLMs using edge attribution and activation patching, revealing how instruction tuning shifts language-control mechanisms across model layers.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters/tree/LP4FM"],["Paper","https://arxiv.org/abs/2606.22361"]]},
-{k:"Citation audit",cl:0,t:"Adolescent Mental Health: LLM Retrieval Label Training",v:"MIT Critical Data, ongoing",r:"Student researcher. Co-designed the pre-registered experiment and built the citation codebook.",d:"A pre-registered experiment auditing how LLMs disclose where their medical knowledge comes from, with every returned citation verified by hand.",L:[["GitHub","https://github.com/sanowl/-P1-B-Adolescent-mental-health---MIT-Critical-Data"]]},
+{k:"One Head Away",cl:0,t:"One Head Away from Language Confusion: Single Attention Heads Across Model Families",v:"NAACL 2027 Main Track, under submission",a:"4th of 7 authors (first two are co-first)",d:"Single-head ablation across 12 models from seven model series: can removing one attention head change the language a model replies in?",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters"],["Paper","https://arxiv.org/abs/2610.25026"]]},
+{k:"FTB Graph",cl:0,t:"FTB Graph: Determining and Validating First-token Broadcasters and Language-Identity Head Circuits in Multilingual Language Models",v:"Under submission",r:"Worked with Anjelo Jann Laroza and Christian Hoang",a:"First author",d:"Circuit-level study: uses edge attribution and exact activation patching to map and validate how language-identity heads connect, across six models.",L:[["GitHub","https://github.com/ajlrza/ftb-graph-acdc-multilingual-liha"]]},
+{k:"First-Token Broadcasters",cl:0,t:"First-Token Broadcasters: Mechanistic Analysis of Language Identity and Distributed Robustness in Transformers",v:"NeurIPS LP4FM Workshop (Poster)",a:"First author",d:"Head-level study: ablates attention heads to find those that attend to the first token and help hold the output language, how other heads compensate, and how instruction tuning changes this.",L:[["GitHub","https://github.com/arjunpil/LIHA-First-Token-Broadcasters/tree/LP4FM"],["Paper","https://arxiv.org/abs/2606.22361"]]},
+{k:"Citation audit",cl:0,t:"Auditing LLM Citations on Adolescent Mental Health",v:"MIT Critical Data, ongoing",r:"Student researcher. Co-designed the pre-registered experiment and built the citation codebook.",d:"A pre-registered experiment auditing how LLMs disclose where their medical knowledge comes from, with every returned citation verified by hand.",L:[["GitHub","https://github.com/sanowl/-P1-B-Adolescent-mental-health---MIT-Critical-Data"]]},
 {k:"Annotator labels",cl:1,t:"Aggregated vs. Per-Annotator Label Training",v:"Stanford NLP Group, Dr. Chen Shani, ongoing",r:"Research intern",d:"Compares majority-vote and per-annotator training across five encoders and five decoders on a vaccine hesitancy dataset and ChaosNLI.",L:[]},
-{k:"Linguistic Echoes",cl:1,t:"Linguistic Echoes: Explainable NLP for Academic Stress Detection",v:"IAI²O AI for Science 2026, Second Place, Regional Finalist",d:"Asks whether NLP models can recover known psycholinguistic stress markers, and whether undergrad, grad, PhD and pre-med communities express stress differently. A fine-tuned DistilBERT reached 79% accuracy (0.874 ROC-AUC) on Dreaddit, and SHAP, LIME and LIWC agreed on first-person pronouns and negative emotion. Analyzed 8,000 academic Reddit posts, with significant community differences after correction (p < 0.001).",L:[["GitHub","https://github.com/arjunpil/linguistic-echoes-explainable-nlp-stress-detection"],["Ranking at finals","https://iai2o-official.org/past-events/iai2o-2026/final-results"]]},
-{k:"Heating load",cl:2,t:"Predicting Building Heating Load via Regularized Regression",v:"NHSJS, with Dr. William Legg",r:"Research lead. Implemented OLS, Ridge and Lasso from first principles in NumPy.",d:"Predicts building thermal efficiency with OLS, Ridge and Lasso regression built from scratch, including handling collinear features.",L:[["GitHub","https://github.com/arjunpil/energy-efficiency-regression"],["Paper","https://nhsjs.com/2026/predicting-building-heating-load-via-regularized-regression-linear-ridge-and-lasso-methods-on-the-uci-energy-efficiency-dataset/"]]},
+{k:"Linguistic Echoes",cl:1,t:"Linguistic Echoes: Explainable NLP for Academic Stress Detection",v:"IAI²O AI for Science 2026, Second Place, Regional Finalist",d:"Tests whether NLP models recover known psycholinguistic markers of academic stress across student communities. A fine-tuned DistilBERT reached 79% accuracy (0.874 ROC-AUC) on Dreaddit.",L:[["GitHub","https://github.com/arjunpil/linguistic-echoes-explainable-nlp-stress-detection"],["Ranking at finals","https://iai2o-official.org/past-events/iai2o-2026/final-results"]]},
+{k:"Heating load",cl:2,t:"Predicting Building Heating Load via Regularized Regression",v:"NHSJS, with Dr. William Legg",r:"Research lead. Implemented OLS, Ridge and Lasso from first principles in NumPy.",a:"Sole author",d:"Predicts building thermal efficiency with OLS, Ridge and Lasso regression built from scratch, including handling collinear features.",L:[["GitHub","https://github.com/arjunpil/energy-efficiency-regression"],["Paper","https://nhsjs.com/2026/predicting-building-heating-load-via-regularized-regression-linear-ridge-and-lasso-methods-on-the-uci-energy-efficiency-dataset/"]]},
 ];
 var AW=[
 {n:"Silver Medal, IAI²O 2026 (Team USA)",o:"USAAIO",yr:"2026",cat:"Competitions and olympiads",lb:"IAI²O Silver",la:"e",d:"Nationally selected to represent the US internationally in the Science Track, and earned a Silver Medal (19/60).",L:[["Final results","https://iai2o-official.org/past-events/iai2o-2026/final-results"]],cx:705,cy:95,s:6.8},
@@ -460,7 +469,7 @@ var KB={
 var $=function(s){return document.querySelector(s)},$$=function(s){return[].slice.call(document.querySelectorAll(s))};
 var still=matchMedia("(prefers-reduced-motion:reduce)").matches,SC=["home","research","work","awards","hobbies","contact"],cur="",hob="music";
 var COARSE=matchMedia("(pointer:coarse)").matches,lite=((navigator.hardwareConcurrency||8)<=4)||((navigator.deviceMemory||8)<=4)||/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)||innerWidth<700,netDead=false;
-var calm=still,paused=false,iT0=performance.now(),IDUR=still?2000:3800,WS=[],SS=[],nextSS=0;
+var calm=still,paused=false,iT0=-1e9,IDUR=still?2000:3800,WS=[],SS=[],nextSS=0;
 var CAM={home:[.5,.5,0,.5,.8],awards:[.5,.5,1.2,.45,.95],contact:[.8,.5,3,.62,.7],work:[.8,.45,1.1,.5,.82],research:[.62,.5,2.2,.5,.85],hobbies:[.5,.35,.6,.5,1]},T=[.5,.5,0,.5,.8],V=[.5,.5,0,.5,.8];
 function go(n,snap){
   if(SC.indexOf(n)<0)n="home";cur=n;document.body.dataset.s=n;
@@ -556,7 +565,7 @@ function proj(n,e){var p=n.pos,i;for(i=0;i<3;i++)p[i]=n.s0[i]+(n.tg[i]-n.s0[i])*
   var cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit),x1=p[0]*cy+p[2]*sy,z1=-p[0]*sy+p[2]*cy,y1=p[1]*cp-z1*sp,z2=p[1]*sp+z1*cp,f=Math.min(2,4/Math.max(.8,4+z2));
   n.f=f;n.z=z2;n.x=GEO.ox+x1*GEO.S*f;n.y=GEO.oy+y1*GEO.S*f}
 function drawNet(){
-  var now=performance.now(),p=still?1:Math.min(1,(now-t0)/4200),e=p*p*(3-2*p),dt=Math.min(.05,(now-(lastNF||now))/1000);lastNF=now;
+  var now=performance.now(),p=still?1:Math.min(1,(now-t0)/800),e=p*p*(3-2*p),dt=Math.min(.05,(now-(lastNF||now))/1000);lastNF=now;
   if(!drag){
     if(focus){var dy=((focus.y-yb+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;yb+=dy*.1;pit+=(focus.p-pit)*.1;vy=0}
     else{yb+=vy;vy*=.94;if(!still&&now-lastI>1800)yb+=.0011}}
@@ -602,12 +611,12 @@ function pick(i){sel=i;var t=N[i].tg,rho=Math.hypot(t[0],t[2]);focus={y:Math.ata
 function closeB(){if(sel<0)return;sel=-1;focus=null;markPubs();var pn=$("#npanel");pn.classList.remove("open");setTimeout(function(){if(sel<0)pn.innerHTML=""},300);if(still)drawNet()}
 function npanel(){var panel=$("#npanel"),n=sel>=0?N[sel]:null;
   if(!n){panel.classList.remove("open");return}
-  var s=R[n.p];panel.innerHTML='<div class="pb"><p class="meta">'+CL[s.cl]+'</p><h3>'+s.t+'</h3><p class="meta">'+s.v+'</p>'+(s.r?'<p class="meta">Role: '+s.r+'</p>':'')+'<p style="margin-top:10px">'+s.d+'</p>'+lnk(s.L)+'</div>';
+  var s=R[n.p];panel.innerHTML='<div class="pb"><p class="meta">'+CL[s.cl]+'</p><h3>'+s.t+'</h3><p class="meta">'+s.v+'</p>'+(s.a?'<p class="meta">'+s.a+'</p>':'')+(s.r?'<p class="meta">Role: '+s.r+'</p>':'')+'<p style="margin-top:10px">'+s.d+'</p>'+lnk(s.L)+'</div>';
   panel.classList.add("open");bubble()}
 npanel();
 /* publications list: every project, linked to its node on the tiger */
 function markPubs(){$$("#pl .pub").forEach(function(e){var on=sel>=0&&N[sel].p===+e.dataset.i;e.classList.toggle("on",on);if(on)e.scrollIntoView({block:"nearest",behavior:still?"auto":"smooth"})})}
-$("#pl").innerHTML=R.map(function(r,i){return'<article class="pub" data-i="'+i+'"><button class="pub-t" data-i="'+i+'">'+r.t+'</button><p class="meta">'+r.v+'</p><p class="d">'+r.d+'</p>'+(r.L.length?'<div class="pl">'+r.L.map(function(l){return'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join("")+'</div>':"")+'</article>'}).join("");
+$("#pl").innerHTML=R.map(function(r,i){return'<article class="pub" data-i="'+i+'"><button class="pub-t" data-i="'+i+'">'+r.t+'</button><p class="meta">'+r.v+'</p>'+(r.a?'<p class="meta">'+r.a+'</p>':'')+'<p class="d">'+r.d+'</p>'+(r.L.length?'<div class="pl">'+r.L.map(function(l){return'<a href="'+l[1]+'" target="_blank" rel="noopener">'+l[0]+'</a>'}).join("")+'</div>':"")+'</article>'}).join("");
 $("#pl").addEventListener("click",function(e){var b=e.target.closest(".pub-t");if(!b)return;var i=+b.dataset.i;if(sel>=0&&N[sel].p===i)closeB();else pick(PN[i])});
 $("#pl").addEventListener("mouseover",function(e){var a=e.target.closest(".pub");hov=a?PN[+a.dataset.i]:-1});
 $("#pl").addEventListener("mouseleave",function(){hov=-1});
@@ -635,6 +644,7 @@ $("#pubsT").addEventListener("click",function(){this.setAttribute("aria-expanded
   function show(i){var a=AW[i];$$(".st").forEach(function(s){s.classList.toggle("on",+s.dataset.i===i)});
     $("#apanel").innerHTML='<button class="ax" type="button" aria-label="Close">×</button><p class="meta">'+a.cat+'</p><h3>'+a.n+'</h3><p class="meta">'+a.o+(a.yr?", "+a.yr:"")+'</p><p style="margin-top:8px">'+a.d+'</p>'+(a.L.length?'<div class="tags">'+a.L.map(function(l){return'<a class="btn" style="padding:6px 16px;font-size:14px" target="_blank" rel="noopener" href="'+l[1]+'">'+l[0]+'</a>'}).join("")+'</div>':"")}
   $("#apanel").innerHTML="";
+  $("#alist").innerHTML='<h2>Awards</h2>'+AW.map(function(a){return'<article class="panel"><p class="meta">'+a.cat+'</p><h3>'+a.n+'</h3><p>'+a.d+'</p>'+lnk(a.L)+'</article>'}).join("");
   function hide(){$$(".st").forEach(function(s){s.classList.remove("on")});$("#apanel").innerHTML=""}
   $("#apanel").addEventListener("click",function(e){if(e.target.closest(".ax"))hide()});
   addEventListener("keydown",function(e){if(e.key==="Escape"&&cur==="awards")hide()});
@@ -643,7 +653,7 @@ $("#pubsT").addEventListener("click",function(){this.setAttribute("aria-expanded
 })();
 
 /* ---- hobbies ---- */
-function sub(h){hob=h;document.body.dataset.h=h;$("#music").hidden=h!=="music";$("#kb").hidden=h!=="kb";$("#apps").hidden=h!=="apps";$$(".sub button").forEach(function(b){b.classList.toggle("on",b.dataset.h===h)})}
+var built;function sub(h){hob=h;document.body.dataset.h=h;$("#music").hidden=h!=="music";$("#kb").hidden=h!=="kb";$("#apps").hidden=h!=="apps";$$(".sub button").forEach(function(b){b.classList.toggle("on",b.dataset.h===h)});if(!built){built=1;music()}if(window.kbLoad)kbLoad()}
 $$(".sub button").forEach(function(b){b.addEventListener("click",function(){sub(b.dataset.h)})});
 var HU={Tamil:28,Malayalam:150,English:215};
 function norm(s){return(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\(.*?\)|\[.*?\]/g," ").replace(/[^a-z0-9]+/g," ").trim()}
@@ -673,7 +683,6 @@ function buildPods(){
 function wave(){var c=$("#wave");if(!c)return;var w=c.clientWidth,h=64,d=2;if(c.width!==w*d){c.width=w*d;c.height=h*d}var x=c.getContext("2d");x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);x.fillStyle="#f0a95b";var n=Math.floor(w/7),tt=performance.now()/(still?1e9:420);
   for(var i=0;i<n;i++){var a=.25+.75*Math.abs(Math.sin(i*.37+tt)*Math.cos(i*.11-tt*.7)),bh=a*h*.9;x.globalAlpha=.4+.5*a;x.fillRect(i*7,(h-bh)/2,4,bh)}x.globalAlpha=1}
 function music(){buildPods()}
-music();
 (function(){
   var KR=[[1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],[1,1,1,1,1,1,1,1,1,1,1,1,1,2],[1.5,1,1,1,1,1,1,1,1,1,1,1,1,1.5],[1.75,1,1,1,1,1,1,1,1,1,1,1,2.25],[2.25,1,1,1,1,1,1,1,1,1,1,2.75],[1.25,1.25,1.25,6.25,1.25,1.25,1.25,1.25]],h='<rect class="case" data-r="case" x="2" y="2" width="806" height="356" rx="22"/>';
   KR.forEach(function(row,ri){var x=30;row.forEach(function(w){var y=18+ri*54,wide=w>=2;h+='<rect class="k '+(wide?"sb":"kc")+'" data-r="'+(wide?"stabs":"keycaps")+'" x="'+x+'" y="'+y+'" width="'+(w*50-4)+'" height="46" rx="7"/><rect class="sw" data-r="switches" x="'+(x+w*50/2-5)+'" y="'+(y+5)+'" width="10" height="10" rx="3"/>';x+=w*50})});
@@ -690,6 +699,8 @@ music();
 $("#send").addEventListener("click",function(){location.href="mailto:arjun.pillai360@gmail.com?subject="+encodeURIComponent("Hello from your site")+"&body="+encodeURIComponent($("#msg").value)});
 
 /* ---- loop ---- */
+function navH(){document.documentElement.style.setProperty("--nh",$("nav").offsetHeight+"px")}
+addEventListener("resize",navH);addEventListener("load",navH);navH();
 addEventListener("resize",function(){skySize();marq(document);if(still)tick()});
 addEventListener("pointermove",function(e){m.x=e.clientX;m.y=e.clientY;m.px=e.clientX/W-.5;m.py=e.clientY/H-.5});
 function netErr(e){netDead=true;if(window.console)console.error(e);document.body.classList.add("no3d");$("#pl").insertAdjacentHTML("afterbegin",'<p class="meta" style="margin:0 0 8px">The 3D view could not start on this device. Everything is listed here instead.</p>')}
@@ -707,7 +718,7 @@ function typeHello(){if(typed)return;typed=true;var el=$("#code"),h=$(".hey");if
   h.classList.add("typing");
   var si=0,ci=0,sp=null;
   (function step(){if(si>=segs.length){h.classList.add("done");return}var q=segs[si];if(!sp)sp=span(q[1]);sp.textContent+=q[0][ci++];if(ci>=q[0].length){si++;ci=0;sp=null}setTimeout(step,55+Math.random()*70+(ci===0?110:0))})()}
-setTimeout(function(){document.body.classList.remove("intro");setTimeout(typeHello,700)},calm?900:2300);
+setTimeout(typeHello,300);
 (function(){var im=$(".kb-photo"),fb=$(".kb-photo-fb");if(!im||!fb)return;
   /* an illustration is always shown first; the real product photo replaces it the moment it loads */
   var RW=["Esc F1 F2 F3 F4 F5 F6 F7 F8 F9 F10 F11 F12 knob tft:2","` 1 2 3 4 5 6 7 8 9 0 - = Bksp:2 Del","Tab:1.5 Q W E R T Y U I O P [ ] \\:1.5 PgUp","Caps:1.75 A S D F G H J K L ; ' Enter:2.25 PgDn","Shift:2.25 Z X C V B N M , . / Shift:1.75 ↑ End","Ctrl:1.25 Win:1.25 Alt:1.25 Space:6.25 Alt Fn Ctrl ← ↓ →"],
@@ -721,7 +732,7 @@ setTimeout(function(){document.body.classList.remove("intro");setTimeout(typeHel
   var B="https://epomaker.com/cdn/shop/files/EPOMAKERXAULAEA75MAX_",L=[B+"3.webp?v=1761631378&width=1000",B+"1.webp?v=1761631378&width=1000",B+"2.webp?v=1761631378&width=1000"],k=0;
   im.addEventListener("load",function(){fb.style.display="none";im.hidden=false});
   im.addEventListener("error",function(){if(++k<L.length)im.src=L[k]});
-  im.src=L[0]})();
+  window.kbLoad=function(){if(!im.getAttribute("src"))im.src=L[0]}})();
 document.body.classList.toggle("lite",lite);skySize();go(location.hash.slice(1)||"home",true);
 loop();
 })();
